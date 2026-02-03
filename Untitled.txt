@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chrispine 💖 Arsénio</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Comic Sans MS', cursive;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 35px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+  width: 340px;
+  position: relative;
+}
+
+.bear {
+  font-size: 90px;
+}
+
+.flowers {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+h1 {
+  color: #ff2f6e;
+  margin-bottom: 5px;
+}
+
+.signature {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 20px;
+}
+
+.buttons {
+  margin-top: 20px;
+}
+
+button {
+  padding: 14px 28px;
+  font-size: 18px;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+#yes {
+  background: #ff2f6e;
+  color: white;
+}
+
+#no {
+  background: #ddd;
+}
+
+.heart {
+  position: absolute;
+  font-size: 22px;
+  animation: float 6s linear infinite;
+  color: #ff2f6e;
+}
+
+@keyframes float {
+  0% {transform: translateY(100vh); opacity: 0;}
+  50% {opacity: 1;}
+  100% {transform: translateY(-10vh); opacity: 0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <div class="bear">🧸</div>
+  <div class="flowers">🌹🌸🌷</div>
+
+  <h1>Chrispine 💖</h1>
+  <p>Will you be my Valentine?</p>
+
+  <div class="signature">— Arsénio<br>Valentine by Osiris</div>
+
+  <div class="buttons">
+    <button id="yes" onclick="yesClicked()">Yes 💕</button>
+    <button id="no" onmouseover="moveNo()" onclick="noClicked()">No 💔</button>
+  </div>
+</div>
+
+<script>
+function yesClicked() {
+  document.getElementById("card").innerHTML = `
+    <div class="bear">🧸💐❤️</div>
+    <h1>YES YES YES YES 💖</h1>
+    <p>You’re officially my Valentine, Chrispine 😘</p>
+    <p>I knew you’d say yes 😉</p>
+    <p><strong>— Arsénio</strong></p>
+  `;
+}
+
+function noClicked() {
+  yesClicked(); // NO is not an option 😌
+}
+
+function moveNo() {
+  const noBtn = document.getElementById("no");
+  noBtn.style.position = "absolute";
+  noBtn.style.left = Math.random() * 80 + "%";
+  noBtn.style.top = Math.random() * 80 + "%";
+}
+
+// floating hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 450);
+</script>
+
+</body>
+</html>
